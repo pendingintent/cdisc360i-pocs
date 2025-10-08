@@ -11,3 +11,6 @@ dist/
 config/config.ini
 config/config-save.ini
 _archive/
+/old
+/output
+/venv310
