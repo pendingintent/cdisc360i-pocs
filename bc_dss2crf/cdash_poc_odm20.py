@@ -6,6 +6,14 @@ SCRIPT_DIR = Path.cwd()
 sys.path.append(str(SCRIPT_DIR))
 
 import datetime
+
+# Compatibility shim: Python <3.11 doesn't provide datetime.UTC
+try:  # pragma: no cover
+    UTC = datetime.UTC  # Python 3.11+
+except AttributeError:  # Python 3.10 and earlier
+    from datetime import timezone as _tz
+
+    UTC = _tz.utc
 import logging
 
 import click
@@ -15,11 +23,17 @@ import odmlib.odm_2_0.model as ODM
 from config.config import AppSettings as CFG
 from odmlib import loader as LO
 from odmlib import odm_loader as OL
-from utilities.utils import (create_directory, transform_xml_saxonche,
-                             validate_odm_xml_file)
+from utilities.utils import (
+    create_directory,
+    transform_xml_saxonche,
+    validate_odm_xml_file,
+)
 
-logging.basicConfig(level=logging.DEBUG,
-                    format='%(asctime)s - %(levelname)s - %(message)s', datefmt='%Y-%m-%d %H:%M:%S')
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
 logger = logging.getLogger(__name__)
 
 __config = CFG()
@@ -31,15 +45,9 @@ COLLECTION_DSS_METADATA_EXCEL_SHEET = __config.collection_dss_metadata_excel_she
 FORMS_METADATA_EXCEL = Path(__config.forms_metadata_excel)
 FORMS_METADATA_EXCEL_SHEET = __config.forms_metadata_excel_sheet
 
-MANDATORY_MAP = {
-    "Y": "Yes",
-    "N": "No"
-}
+MANDATORY_MAP = {"Y": "Yes", "N": "No"}
 
-REPEATING_MAP = {
-    "Y": "Simple",
-    "N": "No"
-}
+REPEATING_MAP = {"Y": "Simple", "N": "No"}
 
 
 def create_oid(type, row):
@@ -105,7 +113,8 @@ def create_item_group_ref(row, type):
     item_group_ref = ODM.ItemGroupRef(
         ItemGroupOID=create_oid(type.upper(), row),
         OrderNumber=row["bc_order_number"],
-        Mandatory="Yes")
+        Mandatory="Yes",
+    )
     return item_group_ref
 
 
@@ -119,7 +128,7 @@ def create_item_group_def(row, type, itemrefs=[]):
             Repeating=REPEATING_MAP[row["form_section_repeating"]],
             Type=type,
             Description=create_description(row["short_name"]),
-            ItemRef=itemrefs
+            ItemRef=itemrefs,
         )
     if type.upper() == "CONCEPT":
         item_group_def = ODM.ItemGroupDef(
@@ -128,19 +137,22 @@ def create_item_group_def(row, type, itemrefs=[]):
             Repeating=REPEATING_MAP[row["bc_repeating"]],
             Type=type,
             Description=create_description(row["short_name"]),
-            ItemRef=itemrefs
+            ItemRef=itemrefs,
         )
     codings = []
     if row["bc_id"] != "":
-        codings = add_coding(codings, system=f"/mdr/bc/biomedicalconcepts/{row['bc_id']}",
-                             code=row["bc_id"],
-                             systemName="CDISC Biomedical Concept")
+        codings = add_coding(
+            codings,
+            system=f"/mdr/bc/biomedicalconcepts/{row['bc_id']}",
+            code=row["bc_id"],
+            systemName="CDISC Biomedical Concept",
+        )
     if row["vlm_group_id"] != "":
         codings = add_coding(
             codings,
             system=f"/mdr/specializations/sdtm/datasetspecializations/{row['vlm_group_id']}",
             code=row["vlm_group_id"],
-            systemName="CDISC SDTM Dataset Specialization"
+            systemName="CDISC SDTM Dataset Specialization",
         )
     if item_group_def is not None:
         item_group_def.Coding = codings
@@ -148,9 +160,11 @@ def create_item_group_def(row, type, itemrefs=[]):
 
 
 def create_item_ref(row):
-    item_ref = ODM.ItemRef(ItemOID=create_oid("ITEM", row),
-                           OrderNumber=row["order_number"],
-                           Mandatory=MANDATORY_MAP[row["mandatory_variable"]])
+    item_ref = ODM.ItemRef(
+        ItemOID=create_oid("ITEM", row),
+        OrderNumber=row["order_number"],
+        Mandatory=MANDATORY_MAP[row["mandatory_variable"]],
+    )
     if row["prepopulated_term"] != "":
         item_ref.PreSpecifiedValue = row["prepopulated_term"]
     return item_ref
@@ -160,7 +174,7 @@ def create_item_def(row):
     item_def = ODM.ItemDef(
         OID=create_oid("ITEM", row),
         Name=row["collection_item"],
-        DataType=row["data_type"]
+        DataType=row["data_type"],
     )
     if row["data_type"] != "":
         item_def.DataType = row["data_type"]
@@ -173,7 +187,9 @@ def create_item_def(row):
     if row["codelist"] != "":
         item_def.CodeListRef = ODM.CodeListRef(CodeListOID=create_oid("CODELIST", row))
     elif row["value_display_list"] != "":
-        item_def.CodeListRef = ODM.CodeListRef(CodeListOID=create_oid("CODELIST_VL", row))
+        item_def.CodeListRef = ODM.CodeListRef(
+            CodeListOID=create_oid("CODELIST_VL", row)
+        )
 
     alias_list = []
     if row["sdtm_annotation"] != "":
@@ -210,9 +226,11 @@ def create_decode(text, lang="en", type="text/plain"):
 
 
 def create_codelist(row):
-    codelist = ODM.CodeList(OID=create_oid("CODELIST", row),
-                            Name=row["codelist_submission_value"],
-                            DataType=row["data_type"])
+    codelist = ODM.CodeList(
+        OID=create_oid("CODELIST", row),
+        Name=row["codelist_submission_value"],
+        DataType=row["data_type"],
+    )
     codelist_items = []
     if row["value_list"] != "":
         codelist_item_value_list = row["value_list"].split(";")
@@ -239,7 +257,7 @@ def create_codelist(row):
                 codelist_item_codings,
                 system="https://www.cdisc.org/standards/terminology",
                 code=row["prepopulated_code"],
-                systemName="CDISC/NCI CT"
+                systemName="CDISC/NCI CT",
             )
             codelist_item.Coding = codelist_item_codings
         codelist_items.append(codelist_item)
@@ -250,7 +268,7 @@ def create_codelist(row):
             codelist_codings,
             system="https://www.cdisc.org/standards/terminology",
             code=row["codelist"],
-            systemName="CDISC/NCI CT"
+            systemName="CDISC/NCI CT",
         )
         codelist.Coding = codelist_codings
     return codelist
@@ -258,13 +276,17 @@ def create_codelist(row):
 
 def create_codelist_from_valuelist(row):
     if row["vlm_group_id"] != "":
-        codelist = ODM.CodeList(OID=create_oid("CODELIST_VL", row),
-                                Name=row["vlm_group_id"] + "-" + row["variable_name"],
-                                DataType=row["data_type"])
+        codelist = ODM.CodeList(
+            OID=create_oid("CODELIST_VL", row),
+            Name=row["vlm_group_id"] + "-" + row["variable_name"],
+            DataType=row["data_type"],
+        )
     else:
-        codelist = ODM.CodeList(OID=create_oid("CODELIST_VL", row),
-                                Name=row["collection_group_id"] + "-" + row["variable_name"],
-                                DataType=row["data_type"])
+        codelist = ODM.CodeList(
+            OID=create_oid("CODELIST_VL", row),
+            Name=row["collection_group_id"] + "-" + row["variable_name"],
+            DataType=row["data_type"],
+        )
     codelist_items = []
     if row["value_list"] != "":
         codelist_item_value_list = row["value_list"].split(";")
@@ -293,16 +315,19 @@ def create_codelist_from_valuelist(row):
                 codelist_item_codings,
                 system="https://www.cdisc.org/standards/terminology",
                 code=row["prepopulated_code"],
-                systemName="CDISC/NCI CT"
+                systemName="CDISC/NCI CT",
             )
             codelist_item.Coding = codelist_item_codings
         codelist_items.append(codelist_item)
         codelist.CodeListItem = codelist_items
     if row["codelist"] != "":
         codelist_codings = []
-        codelist_codings = add_coding(codelist_codings, system="https://www.cdisc.org/standards/terminology",
-                                      code=row["codelist"],
-                                      systemName="CDISC/NCI CT")
+        codelist_codings = add_coding(
+            codelist_codings,
+            system="https://www.cdisc.org/standards/terminology",
+            code=row["codelist"],
+            systemName="CDISC/NCI CT",
+        )
         codelist.Coding = codelist_codings
     return codelist
 
@@ -325,11 +350,13 @@ def create_df_from_excel(forms_metadata, collection_metadata, collection_form):
     """
     # Read forms from Excel
     df_forms_bcs = pd.read_excel(
-        open(forms_metadata, 'rb'),
+        open(forms_metadata, "rb"),
         sheet_name=FORMS_METADATA_EXCEL_SHEET,
-        keep_default_na=False
+        keep_default_na=False,
     )
-    df_forms_bcs = df_forms_bcs[df_forms_bcs['form_id'] == collection_form].reset_index(drop=True)
+    df_forms_bcs = df_forms_bcs[df_forms_bcs["form_id"] == collection_form].reset_index(
+        drop=True
+    )
     if len(df_forms_bcs) == 0:
         logger.error(
             f"No data found in the forms metadata ({FORMS_METADATA_EXCEL}) "
@@ -337,45 +364,53 @@ def create_df_from_excel(forms_metadata, collection_metadata, collection_form):
         )
         sys.exit()
 
-    form_name = df_forms_bcs.loc[0, 'form_label']
-    form_annotation = df_forms_bcs.loc[0, 'form_annotation']
+    form_name = df_forms_bcs.loc[0, "form_label"]
+    form_annotation = df_forms_bcs.loc[0, "form_annotation"]
 
     df_forms = df_forms_bcs.drop_duplicates(
-        subset=[
-            'form_section_id',
-            'form_section_order_number',
-            'form_section_label'
-        ]
+        subset=["form_section_id", "form_section_order_number", "form_section_label"]
     )
-    df_forms = df_forms[df_forms.columns[df_forms.columns.isin(
-        ['form_id', 'form_section_id', 'form_section_order_number',
-         'form_section_label', 'form_section_repeating', 'form_section_annotation',
-         'form_section_completion_instruction']
-    )]]
-    df_forms.sort_values(['form_section_order_number'], ascending=[True], inplace=True)
+    df_forms = df_forms[
+        df_forms.columns[
+            df_forms.columns.isin(
+                [
+                    "form_id",
+                    "form_section_id",
+                    "form_section_order_number",
+                    "form_section_label",
+                    "form_section_repeating",
+                    "form_section_annotation",
+                    "form_section_completion_instruction",
+                ]
+            )
+        ]
+    ]
+    df_forms.sort_values(["form_section_order_number"], ascending=[True], inplace=True)
 
     # Read Collection Specializations from Excel
     df = pd.read_excel(
-        open(collection_metadata, 'rb'),
+        open(collection_metadata, "rb"),
         sheet_name=COLLECTION_DSS_METADATA_EXCEL_SHEET,
-        keep_default_na=False
+        keep_default_na=False,
     )
 
     df = df.merge(
         df_forms_bcs,
-        how='inner',
-        left_on='collection_group_id',
-        right_on='collection_group_id',
-        suffixes=('', '_y'),
-        validate='m:m'
+        how="inner",
+        left_on="collection_group_id",
+        right_on="collection_group_id",
+        suffixes=("", "_y"),
+        validate="m:m",
     )
     if len(df) == 0:
-        logger.error(f"No data found in the collection metadata for the specified collection form ({collection_form}).")
+        logger.error(
+            f"No data found in the collection metadata for the specified collection form ({collection_form})."
+        )
         sys.exit()
     df.sort_values(
-        ['form_section_order_number', 'bc_order_number', 'order_number'],
+        ["form_section_order_number", "bc_order_number", "order_number"],
         ascending=[True, True, True],
-        inplace=True
+        inplace=True,
     )
 
     return df, df_forms, form_name, form_annotation
@@ -408,7 +443,8 @@ def create_odm(df, df_forms, collection_form, form_name, form_annotation):
         item_group_ref = ODM.ItemGroupRef(
             ItemGroupOID=create_oid("SECTION", row),
             OrderNumber=row["form_section_order_number"],
-            Mandatory="Yes")           # Add the FormDef to the list of forms
+            Mandatory="Yes",
+        )  # Add the FormDef to the list of forms
         item_group_refs.append(item_group_ref)
 
     form = ODM.ItemGroupDef(
@@ -417,7 +453,8 @@ def create_odm(df, df_forms, collection_form, form_name, form_annotation):
         Repeating="No",
         Type="Form",
         Description=create_description(f"{form_name}"),
-        ItemGroupRef=item_group_refs)
+        ItemGroupRef=item_group_refs,
+    )
 
     if form_annotation != "":
         alias_list = []
@@ -433,7 +470,7 @@ def create_odm(df, df_forms, collection_form, form_name, form_annotation):
             Name=row["form_section_label"],
             Repeating=REPEATING_MAP[row["form_section_repeating"]],
             Type="Section",
-            Description=create_description(row["form_section_label"])
+            Description=create_description(row["form_section_label"]),
         )
 
         # Add the FormDef to the list of forms
@@ -488,17 +525,22 @@ def create_odm(df, df_forms, collection_form, form_name, form_annotation):
     for i, row in df_forms.iterrows():
         alias_list = []
         if row["form_section_annotation"] != "":
-            form_alias = create_alias("formSectionAnnotation", row["form_section_annotation"])
+            form_alias = create_alias(
+                "formSectionAnnotation", row["form_section_annotation"]
+            )
             alias_list.append(form_alias)
         if row["form_section_completion_instruction"] != "":
-            form_alias = create_alias("formSectionCompletionInstruction", row["form_section_completion_instruction"])
+            form_alias = create_alias(
+                "formSectionCompletionInstruction",
+                row["form_section_completion_instruction"],
+            )
             alias_list.append(form_alias)
         forms[row["form_section_id"]].Alias = alias_list
 
     item_group_defs.append(item_group_def)
 
     # Create a new ODM object
-    current_datetime = datetime.datetime.now(datetime.UTC).isoformat()
+    current_datetime = datetime.datetime.now(UTC).isoformat()
     odm = ODM.ODM(
         FileOID=create_oid("ODM", []),
         Granularity="Metadata",
@@ -507,15 +549,17 @@ def create_odm(df, df_forms, collection_form, form_name, form_annotation):
         FileType="Snapshot",
         Originator="Lex Jansen",
         SourceSystem="odmlib",
-        SourceSystemVersion="0.1"
+        SourceSystemVersion="0.1",
     )
 
     mdv = []
-    mdv.append(ODM.MetaDataVersion(
-        OID=create_oid("MDV", []),
-        Name=f"{form_name}",
-        Description=create_description(f"{form_name}")
-    ))
+    mdv.append(
+        ODM.MetaDataVersion(
+            OID=create_oid("MDV", []),
+            Name=f"{form_name}",
+            Description=create_description(f"{form_name}"),
+        )
+    )
 
     mdv[0].ItemGroupDef.append(form)
 
@@ -536,7 +580,7 @@ def create_odm(df, df_forms, collection_form, form_name, form_annotation):
         StudyName=f"{form_name}",
         Description=create_description(f"{form_name}"),
         ProtocolName=f"{form_name}",
-        MetaDataVersion=mdv
+        MetaDataVersion=mdv,
     )
 
     odm.Study.append(study)
@@ -552,7 +596,7 @@ def create_odm(df, df_forms, collection_form, form_name, form_annotation):
     required=True,
     default=None,
     prompt=True,
-    help="The ID of the collection form to process."
+    help="The ID of the collection form to process.",
 )
 @click.option(
     "--prefix",
@@ -562,7 +606,7 @@ def create_odm(df, df_forms, collection_form, form_name, form_annotation):
     help=(
         "The lowercase prefix to use for the output filenames. "
         "When not specified, the collection lowercase form ID will be used."
-    )
+    ),
 )
 def main(collection_form: str, file_name_prefix: str):
     """
@@ -588,17 +632,21 @@ def main(collection_form: str, file_name_prefix: str):
 
     ODM_XML_SCHEMA_FILE = Path(__config.odm20_schema)
     XSL_FILE = Path(__config.odm20_stylesheet)
-    ODM_XML_FILE = Path(CRF_PATH).joinpath(f"{collection_form}", f"{file_name_prefix}_odmv2-0.xml")
-    ODM_JSON_FILE = Path(CRF_PATH).joinpath(f"{collection_form}", f"{file_name_prefix}_odmv2-0.json")
-    ODM_HTML_FILE_XSL = Path(CRF_PATH).joinpath(f"{collection_form}", f"{file_name_prefix}_odmv2-0_crf.html")
+    ODM_XML_FILE = Path(CRF_PATH).joinpath(
+        f"{collection_form}", f"{file_name_prefix}_odmv2-0.xml"
+    )
+    ODM_JSON_FILE = Path(CRF_PATH).joinpath(
+        f"{collection_form}", f"{file_name_prefix}_odmv2-0.json"
+    )
+    ODM_HTML_FILE_XSL = Path(CRF_PATH).joinpath(
+        f"{collection_form}", f"{file_name_prefix}_odmv2-0_crf.html"
+    )
     ODM_HTML_FILE_XSL_ANNOTATED = Path(CRF_PATH).joinpath(
         f"{collection_form}", f"{file_name_prefix}_odmv2-0_acrf.html"
     )
 
     df, df_forms, form_name, form_annotation = create_df_from_excel(
-        FORMS_METADATA_EXCEL,
-        COLLECTION_DSS_METADATA_EXCEL,
-        collection_form
+        FORMS_METADATA_EXCEL, COLLECTION_DSS_METADATA_EXCEL, collection_form
     )
 
     odm = create_odm(df, df_forms, collection_form, form_name, form_annotation)
@@ -610,10 +658,16 @@ def main(collection_form: str, file_name_prefix: str):
 
     validate_odm_xml_file(ODM_XML_FILE, ODM_XML_SCHEMA_FILE, verbose=True)
 
-    transform_xml_saxonche(ODM_XML_FILE, XSL_FILE, ODM_HTML_FILE_XSL, displayAnnotations=0)
+    transform_xml_saxonche(
+        ODM_XML_FILE, XSL_FILE, ODM_HTML_FILE_XSL, displayAnnotations=0
+    )
     transform_xml_saxonche(ODM_XML_FILE, XSL_FILE, ODM_HTML_FILE_XSL_ANNOTATED)
 
-    loader = LO.ODMLoader(OL.XMLODMLoader(model_package="odm_2_0", ns_uri="http://www.cdisc.org/ns/odm/v2.0"))
+    loader = LO.ODMLoader(
+        OL.XMLODMLoader(
+            model_package="odm_2_0", ns_uri="http://www.cdisc.org/ns/odm/v2.0"
+        )
+    )
     loader.open_odm_document(ODM_XML_FILE)
     odm = loader.load_odm()
 

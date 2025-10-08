@@ -2,3 +2,6 @@
 *.xml
 *.json
 !examples/*.*
+old
+output
+venv310
