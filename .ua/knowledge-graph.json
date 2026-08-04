@@ -1,0 +1,2090 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "cdisc360i-pocs",
+    "languages": [
+      "python",
+      "config",
+      "csv",
+      "html",
+      "json",
+      "markdown",
+      "pptx",
+      "txt",
+      "xlsx",
+      "xml"
+    ],
+    "frameworks": [],
+    "description": "Sandbox/proof-of-concept code for the CDISC 360i program. Generates CDASH eCRF metadata (ODM XML v1.3.2 and v2.0, JSON, HTML CRF/annotated CRF renditions) from Excel-based CRF Specialization and Forms metadata.",
+    "analyzedAt": "2026-08-04T16:48:14Z",
+    "gitCommitHash": "9f6de449cbff0c3f16fb10a93e4e79c7cd6ad43e"
+  },
+  "nodes": [
+    {
+      "id": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "type": "file",
+      "name": "cdash_poc_odm20.py",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "summary": "Click-based CLI script that generates a CDASH eCRF in ODM v2.0 format: merges CRF Specialization and Forms Excel metadata into an odmlib object tree, writes XML/JSON, validates against the ODM v2.0 XSD, transforms to HTML CRF/annotated-CRF renditions, and packages everything into a per-form zip.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "etl",
+        "odm-generation",
+        "data-transformation"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses odmlib's ODM v2.0 model classes as an in-memory object-tree builder; deterministic OID generation for every element is centralized in create_oid(), the single source of truth for the project's OID scheme."
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:create_oid",
+      "type": "function",
+      "name": "create_oid",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        48,
+        77
+      ],
+      "summary": "Generates deterministic OID strings for ODM elements (item groups, items, codelists) based on element type and metadata row values; the single source of truth for the project's OID naming scheme.",
+      "tags": [
+        "utility",
+        "id-generation",
+        "core-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:add_coding",
+      "type": "function",
+      "name": "add_coding",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        87,
+        99
+      ],
+      "summary": "Builds an ODM Coding element from keyword arguments (code, codeSystem, etc.), validating required attributes before appending it to a list of codings.",
+      "tags": [
+        "utility",
+        "validation",
+        "odm-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:create_item_group_def",
+      "type": "function",
+      "name": "create_item_group_def",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        115,
+        150
+      ],
+      "summary": "Builds an ODM ItemGroupDef element (Form, Section, or Concept level) including its description and coding aliases, keyed by item-group type.",
+      "tags": [
+        "odm-model",
+        "factory",
+        "data-transformation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:create_item_ref",
+      "type": "function",
+      "name": "create_item_ref",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        153,
+        163
+      ],
+      "summary": "Creates an ODM ItemRef pointing at an ItemDef via its computed OID.",
+      "tags": [
+        "odm-model",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:create_item_def",
+      "type": "function",
+      "name": "create_item_def",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        166,
+        195
+      ],
+      "summary": "Builds an ODM ItemDef (CRF question) from a metadata row, including its question/prompt text, codelist references, and coding aliases.",
+      "tags": [
+        "odm-model",
+        "factory",
+        "data-transformation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:create_codelist",
+      "type": "function",
+      "name": "create_codelist",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        219,
+        282
+      ],
+      "summary": "Builds an ODM CodeList and its CodeListItems from parallel value-list/display-value-list columns in a metadata row, logging an error and exiting when list lengths or required attributes are inconsistent.",
+      "tags": [
+        "odm-model",
+        "validation",
+        "factory"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:create_codelist_from_valuelist",
+      "type": "function",
+      "name": "create_codelist_from_valuelist",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        285,
+        353
+      ],
+      "summary": "Builds an ODM CodeList directly from an explicit value-list column rather than a referenced codelist, mirroring create_codelist's validation and item-building logic.",
+      "tags": [
+        "odm-model",
+        "validation",
+        "factory"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:create_df_from_excel",
+      "type": "function",
+      "name": "create_df_from_excel",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        356,
+        484
+      ],
+      "summary": "Reads CRF Specialization and Forms metadata from local files or remote URLs into pandas DataFrames, filters both to the requested form, inner-merges them on crf_group_id, and sorts the result to establish consistent grouping order for ODM generation.",
+      "tags": [
+        "data-loading",
+        "etl",
+        "excel",
+        "pandas"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:create_odm",
+      "type": "function",
+      "name": "create_odm",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        487,
+        646
+      ],
+      "summary": "Walks the merged metadata DataFrame row by row to construct the full in-memory ODM v2.0 object tree (Study > MetaDataVersion > ItemGroupDef > ItemDef/CodeList), starting a new item group whenever crf_group_id changes.",
+      "tags": [
+        "odm-model",
+        "core-logic",
+        "data-transformation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm20.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "lineRange": [
+        719,
+        813
+      ],
+      "summary": "Click CLI entry point that optionally refreshes remote CRF metadata, builds the DataFrame and ODM tree, writes XML/JSON, validates against the ODM v2.0 XSD, transforms XML to HTML CRF/annotated-CRF renditions via XSLT, round-trips the written XML through odmlib's loader as a sanity check, and packages all outputs into a per-form zip.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:config/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "config/__init__.py",
+      "summary": "Package initializer for the config package that re-exports AppSettings so it can be imported directly as config.AppSettings.",
+      "tags": [
+        "entry-point",
+        "barrel",
+        "package-init"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:config/config.py",
+      "type": "file",
+      "name": "config.py",
+      "filePath": "config/config.py",
+      "summary": "Loads the 360i program's configuration (CRF output path, metadata sources, ODM schema and stylesheet locations) from config/config.ini via configparser and exposes them as flat AppSettings attributes, exiting the process if config.ini is missing.",
+      "tags": [
+        "configuration",
+        "settings-loader",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:config/config.py:AppSettings",
+      "type": "class",
+      "name": "AppSettings",
+      "filePath": "config/config.py",
+      "lineRange": [
+        9,
+        82
+      ],
+      "summary": "Configuration settings class that reads config.ini's CRF, Metadata, Schema, and Stylesheet sections and assigns their options as instance attributes, hard-exiting the process if config.ini cannot be found.",
+      "tags": [
+        "configuration",
+        "settings",
+        "singleton-like"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "type": "document",
+      "name": "CLAUDE.md",
+      "filePath": "CLAUDE.md",
+      "summary": "Guidance file for Claude Code covering the project's purpose, environment setup, lint/common commands, and a detailed walkthrough of the ODM v1.3.2/v2.0 CRF-generation pipeline architecture (create_df_from_excel -> create_odm -> validate/transform/zip) for this CDISC 360i sandbox repo.",
+      "tags": [
+        "documentation",
+        "onboarding",
+        "architecture",
+        "ai-agent-guidance"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Written as a structured reference for an AI coding assistant, with explicit call-outs of key functions (create_oid, create_odm) and files that are the 'single source of truth' for specific behaviors."
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Human-facing project overview and getting-started guide describing the repository's folder layout (bc_dss2crf, config, crf, metadata, schema, stylesheet, utilities), environment setup steps, and CLI usage examples for running the ODM v1.3.2/v2.0 CRF generation scripts.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "getting-started"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "Pinned pip dependency list (click, dominate, lxml, openpyxl, pandas, pathvalidate, requests, saxonche, validators, xmlschema, odmlib) required to run the CRF generation scripts.",
+      "tags": [
+        "dependencies",
+        "python",
+        "build-system"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses exact version pins (==) throughout to ensure reproducible installs for this sandbox project."
+    },
+    {
+      "id": "config:config/config.ini",
+      "type": "config",
+      "name": "config.ini",
+      "filePath": "config/config.ini",
+      "summary": "Active application configuration file (not present in a clean checkout \u2014 must be created by copying one of the path-variant templates) loaded by config/config.py's AppSettings via configparser. Defines the CRF output directory, ODM 1.3.2/2.0 XSD schema paths, XSLT stylesheet paths, and the CRF Specializations/Forms metadata Excel source locations, using paths relative to the repository root.",
+      "tags": [
+        "configuration",
+        "ini",
+        "runtime-config",
+        "metadata-source",
+        "path-configuration"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses key `crf_specializations_metadata_excel` (single underscore) for the metadata Excel path, whereas both template files below use `crf_specializations__metadata_excel` (double underscore) for the equivalent key \u2014 a naming drift between the working config and its templates that could cause AppSettings to miss the value if a template is copied verbatim without noticing the difference."
+    },
+    {
+      "id": "config:config/config-absolute-paths.ini",
+      "type": "config",
+      "name": "config-absolute-paths.ini",
+      "filePath": "config/config-absolute-paths.ini",
+      "summary": "Setup template for config/config.ini using absolute filesystem paths (placeholder `/your/path/here/cdisc360i-pocs/...`) for every setting \u2014 CRF output directory, ODM schema files, XSLT stylesheets, and metadata Excel sources. Per the project README/CLAUDE.md, a new checkout copies this (or the relative-paths variant) to config/config.ini and edits in the real absolute path.",
+      "tags": [
+        "configuration",
+        "ini",
+        "template",
+        "absolute-paths",
+        "setup"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Metadata key is `crf_specializations__metadata_excel` (double underscore), which differs from the single-underscore key actually present in the live config/config.ini."
+    },
+    {
+      "id": "config:config/config-relative-paths.ini",
+      "type": "config",
+      "name": "config-relative-paths.ini",
+      "filePath": "config/config-relative-paths.ini",
+      "summary": "Setup template for config/config.ini using paths relative to the repository root (crf, schema/..., stylesheet/..., metadata/...) for CRF output, ODM schemas, XSLT stylesheets, and metadata Excel sources. Structurally identical in content to the current config/config.ini, serving as the relative-path alternative to config-absolute-paths.ini for a new checkout.",
+      "tags": [
+        "configuration",
+        "ini",
+        "template",
+        "relative-paths",
+        "setup"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Metadata key is `crf_specializations__metadata_excel` (double underscore), matching config-absolute-paths.ini but differing from the single-underscore key used in the live config/config.ini."
+    },
+    {
+      "id": "config:schema/cdisc-odm1-3-2/ODM1-3-2.xsd",
+      "type": "config",
+      "name": "ODM1-3-2.xsd",
+      "filePath": "schema/cdisc-odm1-3-2/ODM1-3-2.xsd",
+      "summary": "Root XML Schema for CDISC ODM 1.3.2; imports the W3C xml.xsd and xmldsig-core-schema.xsd namespaces and includes ODM1-3-2-foundation.xsd to assemble the complete ODM v1.3.2 validation schema used by utilities.validate_odm_xml_file.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm",
+        "validation"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses xs:import for foreign-namespace schemas (xml, xmldsig) and xs:include for the same-namespace foundation schema, the standard XSD pattern for modularizing a large schema."
+    },
+    {
+      "id": "config:schema/cdisc-odm1-3-2/ODM1-3-2-foundation.xsd",
+      "type": "config",
+      "name": "ODM1-3-2-foundation.xsd",
+      "filePath": "schema/cdisc-odm1-3-2/ODM1-3-2-foundation.xsd",
+      "summary": "Core CDISC ODM v1.3.2 XML Schema defining all ODM element and complex type declarations (Study, MetaDataVersion, ItemGroupDef, ItemDef, CodeList, ItemGroupRef, ItemRef, and roughly 120 supporting types) that make up the ODM 1.3.2 clinical data interchange format.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm",
+        "cdash"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Very large (2649-line) monolithic XSD with ~120 top-level xs:element and ~118 xs:complexType definitions, included (not imported) into ODM1-3-2.xsd to share the same target namespace."
+    },
+    {
+      "id": "config:schema/cdisc-odm1-3-2/xlink.xsd",
+      "type": "config",
+      "name": "xlink.xsd",
+      "filePath": "schema/cdisc-odm1-3-2/xlink.xsd",
+      "summary": "Standard W3C XLink attribute schema (type, href, role, arcrole, title, label, show) vendored alongside the ODM schemas for XLink-typed attributes used in linking constructs.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "third-party-standard"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:schema/cdisc-odm1-3-2/xml.xsd",
+      "type": "config",
+      "name": "xml.xsd",
+      "filePath": "schema/cdisc-odm1-3-2/xml.xsd",
+      "summary": "Standard W3C schema for the http://www.w3.org/XML/1998/namespace namespace (lang, space, base, id attributes), imported by ODM1-3-2.xsd to support xml:lang/xml:base attribute usage in ODM documents.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "third-party-standard"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:schema/cdisc-odm1-3-2/xmldsig-core-schema.xsd",
+      "type": "config",
+      "name": "xmldsig-core-schema.xsd",
+      "filePath": "schema/cdisc-odm1-3-2/xmldsig-core-schema.xsd",
+      "summary": "Standard W3C XML-Signature Syntax and Processing schema (Signature, SignedInfo, KeyInfo, DigestMethod, and related types) imported by ODM1-3-2.xsd to support digital signature elements referenced within ODM 1.3.2 documents.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "third-party-standard",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM.xsd",
+      "type": "config",
+      "name": "ODM.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM.xsd",
+      "summary": "Root entry-point XSD for the CDISC ODM v2.0 schema; imports the XML namespace schema and includes ODM-foundation.xsd, which in turn pulls in every other ODM 2.0 schema module. This is the file referenced by utilities.validate_odm_xml_file when validating generated ODM v2.0 XML output.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "entry-point",
+        "xml-schema",
+        "odm"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Deliberately tiny \u2014 acts purely as a composition root using xs:import (for the different-namespace xml.xsd) and xs:include (for same-namespace ODM-foundation.xsd)."
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "type": "config",
+      "name": "ODM-foundation.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "summary": "Central aggregator XSD for ODM v2.0 that includes the types, enumerations, study, protocol, admindata, referencedata, and clinicaldata schema modules, and imports xml.xsd and ODM-xhtml.xsd; also defines shared attribute groups used across the whole ODM document model.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm",
+        "database"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses xs:include for same-target-namespace modules and xs:import only for the two foreign-namespace schemas (xml.xsd, ODM-xhtml.xsd), which is the standard XSD modularization pattern."
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM-admindata.xsd",
+      "type": "config",
+      "name": "ODM-admindata.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM-admindata.xsd",
+      "summary": "Defines the ODM 2.0 AdminData model \u2014 Users, Locations, Organizations, SignatureDefs, and related administrative metadata elements/types used to describe study personnel and sites in ODM XML.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM-clinicaldata.xsd",
+      "type": "config",
+      "name": "ODM-clinicaldata.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM-clinicaldata.xsd",
+      "summary": "Defines the ODM 2.0 ClinicalData model \u2014 SubjectData, StudyEventData, ItemGroupData, ItemData, and AuditRecord elements representing collected subject-level clinical data in ODM XML.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:schema/cdisc-odm2-0/ODM-enumerations.html",
+      "type": "file",
+      "name": "ODM-enumerations.html",
+      "filePath": "schema/cdisc-odm2-0/ODM-enumerations.html",
+      "summary": "Static HTML reference documentation rendering the ODM 2.0 enumerated value lists (e.g. DataType, FileType, TransactionType) defined in ODM-enumerations.xsd, generated as browsable schema documentation.",
+      "tags": [
+        "documentation",
+        "schema-definition",
+        "reference",
+        "odm"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Auto-generated 'Schemadoc' style HTML with a fixed sidebar/main layout, produced from the XSD annotations rather than hand-written."
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM-enumerations.xsd",
+      "type": "config",
+      "name": "ODM-enumerations.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM-enumerations.xsd",
+      "summary": "Defines all ODM 2.0 controlled-vocabulary simple types (44 enumerations including ODMVersion, DataType, FileType, TransactionType, UserType, and others) used to constrain attribute values throughout the ODM schema.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM-protocol.xsd",
+      "type": "config",
+      "name": "ODM-protocol.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM-protocol.xsd",
+      "summary": "Defines the ODM 2.0 Protocol model \u2014 study design elements such as Arm, Epoch, StudyTimings, WorkflowDef, Transition, Branching, and StudyObjective/StudyEndPoint metadata describing trial structure and timing.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM-referencedata.xsd",
+      "type": "config",
+      "name": "ODM-referencedata.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM-referencedata.xsd",
+      "summary": "Defines the small ODM 2.0 ReferenceData model \u2014 a single ReferenceData element wrapping ItemGroupData for reference/non-subject data, plus its attribute group.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM-study.xsd",
+      "type": "config",
+      "name": "ODM-study.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM-study.xsd",
+      "summary": "Largest and most central ODM 2.0 module, defining the Study and MetaDataVersion metadata model \u2014 ItemGroupDef, ItemDef, CodeList, CodeListItem, MethodDef, ConditionDef, RangeCheck, and roughly 55 other elements that together form the CRF/eCRF metadata structure generated by cdash_poc_odm20.py.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm",
+        "database"
+      ],
+      "complexity": "complex",
+      "languageNotes": "The largest schema file in the set (1110 lines, ~55 top-level element definitions); its ItemGroupDef/ItemDef/CodeList model directly maps to the OID scheme (IG.*, IT.*, CL.*) implemented in create_oid() in the CLI pipeline scripts."
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM-types.xsd",
+      "type": "config",
+      "name": "ODM-types.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM-types.xsd",
+      "summary": "Defines ODM 2.0 base data types (text, integer, decimal, float, double, date, time, datetime, positiveInteger, and related simple restrictions) used as attribute/element value types across all other ODM schema modules.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "odm",
+        "type-definition"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/ODM-xhtml.xsd",
+      "type": "config",
+      "name": "ODM-xhtml.xsd",
+      "filePath": "schema/cdisc-odm2-0/ODM-xhtml.xsd",
+      "summary": "A pared-down XHTML 1.0 Strict schema (adapted from the FHIR variant of the W3C XHTML schema) imported by the ODM foundation and study schemas to allow limited rich-text markup inside ODM TranslatedText/description elements.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "third-party"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Vendored third-party schema (W3C XHTML 1.0 Strict, as pared down by FHIR) rather than ODM-authored content; largest file in the batch at 2128 lines."
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/xlink.xsd",
+      "type": "config",
+      "name": "xlink.xsd",
+      "filePath": "schema/cdisc-odm2-0/xlink.xsd",
+      "summary": "Standard W3C XLink attribute schema (type, href, role, arcrole, title, show, actuate) imported by ODM-study.xsd to support hyperlink-style attributes on ODM elements.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "third-party"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Vendored standard W3C xlink.xsd, unmodified boilerplate."
+    },
+    {
+      "id": "config:schema/cdisc-odm2-0/xml.xsd",
+      "type": "config",
+      "name": "xml.xsd",
+      "filePath": "schema/cdisc-odm2-0/xml.xsd",
+      "summary": "Standard W3C schema for the reserved XML namespace (xml:lang, xml:base, xml:space, xml:id), imported by essentially every ODM 2.0 module to support the xml:lang attribute used in TranslatedText and similar elements.",
+      "tags": [
+        "schema-definition",
+        "configuration",
+        "xml-schema",
+        "third-party"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Vendored standard W3C xml.xsd, the canonical import target for xml:lang/xml:base/xml:space across nearly every schema in this batch."
+    },
+    {
+      "id": "config:.flake8",
+      "type": "config",
+      "name": ".flake8",
+      "filePath": ".flake8",
+      "summary": "Flake8 linter configuration setting max line length of 120 and max cyclomatic complexity of 10, ignoring a few style rules, and excluding venv/build/dist directories from linting.",
+      "tags": [
+        "configuration",
+        "linting",
+        "build-system",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.ua/.understandignore",
+      "type": "config",
+      "name": ".understandignore",
+      "filePath": ".ua/.understandignore",
+      "summary": "Understand-Anything analysis ignore file listing gitignore-style patterns (mostly commented-out suggestions) for excluding files/directories such as test files, IDE settings, and generated artifacts from the knowledge-graph scan.",
+      "tags": [
+        "configuration",
+        "tooling",
+        "analysis-scope"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "type": "file",
+      "name": "cdash_poc_odm132.py",
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "summary": "CLI pipeline that reads CRF Specialization and Forms Excel metadata, builds an in-memory ODM v1.3.2 object tree (Study/MetaDataVersion/ItemGroupDef/ItemDef/CodeList), writes XML/JSON, validates against the ODM 1.3.2 XSD, transforms to HTML CRF and annotated CRF via XSLT, and packages the outputs into a per-form zip file.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "data-pipeline",
+        "odm-generation",
+        "xml-transform"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Mirrors the structure of the ODM v2.0 sibling script (cdash_poc_odm20.py) almost function-for-function, but targets the ODM 1.3.2 object model, schema, and stylesheet instead of 2.0."
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm132.py:create_oid",
+      "type": "function",
+      "name": "create_oid",
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "lineRange": [
+        59,
+        89
+      ],
+      "summary": "Deterministically generates ODM OIDs (IG.*, IT.*, CL.*, etc.) for item groups, items, and codelists based on element type and row metadata; the single source of truth for the OID naming scheme.",
+      "tags": [
+        "utility",
+        "id-generation",
+        "core-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm132.py:create_description",
+      "type": "function",
+      "name": "create_description",
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "lineRange": [
+        92,
+        96
+      ],
+      "summary": "Builds an odmlib ODM.Description element wrapping a translated text string for a given language.",
+      "tags": [
+        "utility",
+        "odm-builder"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm132.py:create_item_def",
+      "type": "function",
+      "name": "create_item_def",
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "lineRange": [
+        137,
+        185
+      ],
+      "summary": "Constructs a full ODM ItemDef element from a metadata row, wiring in question text, measurement unit refs, codelist refs, and SDTM mapping aliases.",
+      "tags": [
+        "odm-builder",
+        "data-model",
+        "core-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm132.py:create_codelist",
+      "type": "function",
+      "name": "create_codelist",
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "lineRange": [
+        202,
+        248
+      ],
+      "summary": "Builds an ODM CodeList element from a metadata row's value/display lists, validating list-length parity and exiting with a logged error on mismatch.",
+      "tags": [
+        "odm-builder",
+        "validation",
+        "codelist"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm132.py:create_codelist_from_valuelist",
+      "type": "function",
+      "name": "create_codelist_from_valuelist",
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "lineRange": [
+        251,
+        300
+      ],
+      "summary": "Alternate CodeList builder used for value-level-metadata-derived codelists, mirroring create_codelist's parity validation logic.",
+      "tags": [
+        "odm-builder",
+        "validation",
+        "codelist"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm132.py:create_df_from_excel",
+      "type": "function",
+      "name": "create_df_from_excel",
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "lineRange": [
+        303,
+        441
+      ],
+      "summary": "Reads the CRF Specializations and Forms Excel sources (local path or https URL), filters both to the requested form ID, inner-merges them on crf_group_id, and sorts the result for stable grouping downstream.",
+      "tags": [
+        "data-pipeline",
+        "excel-ingestion",
+        "core-logic"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses keep_default_na=False on read, so downstream code must check emptiness via row['x'] != '' rather than pd.isna."
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm132.py:create_odm",
+      "type": "function",
+      "name": "create_odm",
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "lineRange": [
+        444,
+        615
+      ],
+      "summary": "Walks the merged CRF DataFrame row by row to assemble the full odmlib ODM object tree (Study > MetaDataVersion > ItemGroupDef/ItemDef/CodeList), starting a new item group each time crf_group_id changes.",
+      "tags": [
+        "odm-builder",
+        "core-logic",
+        "data-model"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:bc_dss2crf/cdash_poc_odm132.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "lineRange": [
+        677,
+        773
+      ],
+      "summary": "Click-based CLI entry point that wires the pipeline together: optionally refreshes CRF metadata from GitHub, builds the DataFrame and ODM tree, writes XML/JSON, validates against the schema, transforms to HTML CRF/aCRF via XSLT, round-trips the XML through odmlib as a sanity check, and packages everything into a per-form zip.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "orchestration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "service:doc/360i-summer-pulse-EDT, CRF, aCRF.pptx",
+      "type": "service",
+      "name": "360i-summer-pulse-EDT, CRF, aCRF.pptx",
+      "filePath": "doc/360i-summer-pulse-EDT, CRF, aCRF.pptx",
+      "summary": "Presentation deck documenting the CDISC 360i program's summer progress update on EDT (Electronic Data Transfer), CRF, and annotated CRF generation work.",
+      "tags": [
+        "documentation",
+        "presentation",
+        "project-status"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:doc/usdm/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "doc/usdm/README.md",
+      "summary": "Short README explaining the provenance of the USDM pilot files: pilot_LLZT_protocol.json was generated from pilot_LLZT_protocol.xlsx via the external usdm_data project's test_simple.py script, and pilot_LLZT_protocol_bc.xlsx is a static snapshot of the Biomedical Concept C-code API lookups.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "usdm",
+        "provenance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:doc/usdm/pilot_LLZT_protocol.json",
+      "type": "config",
+      "name": "pilot_LLZT_protocol.json",
+      "filePath": "doc/usdm/pilot_LLZT_protocol.json",
+      "summary": "Large USDM-formatted JSON export of the pilot LLZT clinical trial protocol (study definition, versioning, and system metadata), generated externally from pilot_LLZT_protocol.xlsx and used as reference/example data for the USDM pilot.",
+      "tags": [
+        "data",
+        "usdm",
+        "reference-data",
+        "clinical-protocol"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:doc/usdm/pilot_LLZT_protocol.xlsx",
+      "type": "file",
+      "name": "pilot_LLZT_protocol.xlsx",
+      "filePath": "doc/usdm/pilot_LLZT_protocol.xlsx",
+      "summary": "Source Excel workbook for the pilot LLZT clinical trial protocol, used as the input from which pilot_LLZT_protocol.json (USDM format) was generated via an external conversion script.",
+      "tags": [
+        "reference-data",
+        "usdm",
+        "clinical-protocol",
+        "excel-source"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:doc/usdm/pilot_LLZT_protocol_bc.xlsx",
+      "type": "file",
+      "name": "pilot_LLZT_protocol_bc.xlsx",
+      "filePath": "doc/usdm/pilot_LLZT_protocol_bc.xlsx",
+      "summary": "Static snapshot workbook capturing the results of an API lookup that matched Biomedical Concepts in the pilot LLZT protocol timelines to their CDISC BC C-codes.",
+      "tags": [
+        "reference-data",
+        "biomedical-concepts",
+        "excel-source"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:metadata/cdisc_crf_specializations_draft.csv:crf_specializations",
+      "type": "table",
+      "name": "cdisc_crf_specializations_draft.csv",
+      "filePath": "metadata/cdisc_crf_specializations_draft.csv",
+      "summary": "CDASH CRF Specializations reference metadata in CSV form: one row per CRF item/codelist entry with columns for domain, crf_group_id, variable_name, question_text, data_type, codelist and value lists, and SDTM mapping \u2014 the same content as cdisc_crf_specializations_draft.xlsx in flat-file form.",
+      "tags": [
+        "database",
+        "reference-data",
+        "cdash",
+        "crf-metadata"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:metadata/cdisc_crf_specializations_draft.xlsx",
+      "type": "file",
+      "name": "cdisc_crf_specializations_draft.xlsx",
+      "filePath": "metadata/cdisc_crf_specializations_draft.xlsx",
+      "summary": "Primary CRF Specializations metadata Excel source consumed by create_df_from_excel() in both ODM generation scripts, containing item- and codelist-level CDASH metadata keyed by crf_group_id.",
+      "tags": [
+        "reference-data",
+        "cdash",
+        "crf-metadata",
+        "excel-source"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:metadata/cdisc_crf_specializations_forms.xlsx",
+      "type": "file",
+      "name": "cdisc_crf_specializations_forms.xlsx",
+      "filePath": "metadata/cdisc_crf_specializations_forms.xlsx",
+      "summary": "Forms metadata Excel source consumed by create_df_from_excel() in both ODM generation scripts, providing form/section-level layout and ordering metadata merged against the CRF Specializations metadata on crf_group_id.",
+      "tags": [
+        "reference-data",
+        "cdash",
+        "form-metadata",
+        "excel-source"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:stylesheet/odm_1-3-2_transform.xsl",
+      "type": "config",
+      "name": "odm_1-3-2_transform.xsl",
+      "filePath": "stylesheet/odm_1-3-2_transform.xsl",
+      "summary": "XSLT 2.0 stylesheet that transforms ODM v1.3.2 XML (FormDef/ItemGroupDef/ItemDef) into an HTML CRF/annotated-CRF rendition, with parameters to toggle display of data type/length and SDTM annotations.",
+      "tags": [
+        "xml-transform",
+        "html-generation",
+        "odm",
+        "crf-rendition"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Applied by utilities.transform_xml_saxonche via Saxon-HE, matching against the odm:v1.3 XML namespace."
+    },
+    {
+      "id": "config:stylesheet/odm_2-0_transform.xsl",
+      "type": "config",
+      "name": "odm_2-0_transform.xsl",
+      "filePath": "stylesheet/odm_2-0_transform.xsl",
+      "summary": "XSLT 2.0 stylesheet that transforms ODM v2.0 XML (ItemGroupDef of Type='Form') into an HTML CRF/annotated-CRF rendition, mirroring odm_1-3-2_transform.xsl but adapted to the ODM 2.0 namespace and structure.",
+      "tags": [
+        "xml-transform",
+        "html-generation",
+        "odm",
+        "crf-rendition"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Applied by utilities.transform_xml_saxonche via Saxon-HE, matching against the odm:v2.0 XML namespace; adds a .form-section style class not present in the 1.3.2 stylesheet."
+    },
+    {
+      "id": "file:utilities/utils.py",
+      "type": "file",
+      "name": "utils.py",
+      "filePath": "utilities/utils.py",
+      "summary": "Shared helper module used by both ODM generation CLI scripts: directory creation, ODM XML schema validation, XSLT transformation (lxml-based and Saxon-HE-based), an alternate dominate-based HTML CRF generator, and in-place zip file updating.",
+      "tags": [
+        "utility",
+        "xml-transform",
+        "validation",
+        "shared-module"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:utilities/utils.py:create_directory",
+      "type": "function",
+      "name": "create_directory",
+      "filePath": "utilities/utils.py",
+      "lineRange": [
+        21,
+        27
+      ],
+      "summary": "Creates a directory if it does not already exist, logging the outcome and any OS-level error.",
+      "tags": [
+        "utility",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:utilities/utils.py:validate_odm_xml_file",
+      "type": "function",
+      "name": "validate_odm_xml_file",
+      "filePath": "utilities/utils.py",
+      "lineRange": [
+        30,
+        38
+      ],
+      "summary": "Validates a generated ODM XML file against its XSD schema using odmlib's ODMSchemaValidator (via xmlschema), logging schema errors without re-raising them.",
+      "tags": [
+        "validation",
+        "xml",
+        "odm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:utilities/utils.py:transform_xml",
+      "type": "function",
+      "name": "transform_xml",
+      "filePath": "utilities/utils.py",
+      "lineRange": [
+        41,
+        60
+      ],
+      "summary": "Unused lxml-based alternative to transform_xml_saxonche: parses an XML file and XSLT stylesheet with lxml.etree and writes the transformed output, or prints it if no output path is given.",
+      "tags": [
+        "xml-transform",
+        "unused",
+        "alternative-implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:utilities/utils.py:transform_xml_saxonche",
+      "type": "function",
+      "name": "transform_xml_saxonche",
+      "filePath": "utilities/utils.py",
+      "lineRange": [
+        63,
+        80
+      ],
+      "summary": "The XSLT transform actually used by the CLI pipeline: compiles and applies a stylesheet via Saxon-HE (PySaxonProcessor) to produce the HTML CRF/annotated CRF renditions from ODM XML, supporting arbitrary integer stylesheet parameters via kwargs.",
+      "tags": [
+        "xml-transform",
+        "html-generation",
+        "core-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:utilities/utils.py:create_crf_html",
+      "type": "function",
+      "name": "create_crf_html",
+      "filePath": "utilities/utils.py",
+      "lineRange": [
+        83,
+        164
+      ],
+      "summary": "Alternate dominate-based HTML CRF generator that loads an ODM file via odmlib and builds an HTML document with forms, fields, and codelist dropdowns programmatically; not used by the current CLI flow, which uses the XSLT stylesheets instead.",
+      "tags": [
+        "html-generation",
+        "unused",
+        "alternative-implementation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:utilities/utils.py:write_html_doc",
+      "type": "function",
+      "name": "write_html_doc",
+      "filePath": "utilities/utils.py",
+      "lineRange": [
+        167,
+        172
+      ],
+      "summary": "Writes a dominate HTML document object to disk, creating the parent directory if needed.",
+      "tags": [
+        "utility",
+        "filesystem",
+        "html-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:utilities/utils.py:gen_codelist_items",
+      "type": "function",
+      "name": "gen_codelist_items",
+      "filePath": "utilities/utils.py",
+      "lineRange": [
+        175,
+        183
+      ],
+      "summary": "Generates a list of dominate <option> elements from an ODM CodeList's coded/decoded value pairs, for use in the dominate-based HTML CRF generator.",
+      "tags": [
+        "html-generation",
+        "codelist",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:utilities/utils.py:update_zip_file",
+      "type": "function",
+      "name": "update_zip_file",
+      "filePath": "utilities/utils.py",
+      "lineRange": [
+        186,
+        207
+      ],
+      "summary": "Adds or in-place replaces a file inside an existing zip archive (or creates a new zip if none exists), avoiding a full rebuild-from-scratch when the archive already exists.",
+      "tags": [
+        "filesystem",
+        "packaging",
+        "utility"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "file:config/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "file:utilities/utils.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:config/__init__.py",
+      "target": "file:config/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_oid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:add_coding",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_item_group_def",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_item_ref",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_item_def",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_codelist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_codelist_from_valuelist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_df_from_excel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_odm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:config/config.py",
+      "target": "class:config/config.py:AppSettings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_oid",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:add_coding",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_item_group_def",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_item_ref",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_item_def",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_codelist",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_codelist_from_valuelist",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_df_from_excel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:create_odm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm20.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:config/config.py",
+      "target": "class:config/config.py:AppSettings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm20.py:main",
+      "target": "function:utilities/utils.py:create_directory",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm20.py:main",
+      "target": "function:utilities/utils.py:validate_odm_xml_file",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm20.py:main",
+      "target": "function:utilities/utils.py:transform_xml_saxonche",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm20.py:main",
+      "target": "function:utilities/utils.py:update_zip_file",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:requirements.txt",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:config/config.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:utilities/utils.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:bc_dss2crf/cdash_poc_odm20.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:config/config.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:utilities/utils.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:config/config.ini",
+      "target": "file:config/config.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:config/config-absolute-paths.ini",
+      "target": "config:config/config.ini",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:config/config-relative-paths.ini",
+      "target": "config:config/config.ini",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:schema/cdisc-odm1-3-2/ODM1-3-2.xsd",
+      "target": "config:schema/cdisc-odm1-3-2/ODM1-3-2-foundation.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm1-3-2/ODM1-3-2.xsd",
+      "target": "config:schema/cdisc-odm1-3-2/xml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm1-3-2/ODM1-3-2.xsd",
+      "target": "config:schema/cdisc-odm1-3-2/xmldsig-core-schema.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM.xsd",
+      "target": "config:schema/cdisc-odm2-0/xml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "target": "config:schema/cdisc-odm2-0/xml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-xhtml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-types.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-enumerations.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-study.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-protocol.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-admindata.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-referencedata.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-clinicaldata.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-admindata.xsd",
+      "target": "config:schema/cdisc-odm2-0/xml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-clinicaldata.xsd",
+      "target": "config:schema/cdisc-odm2-0/xml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-protocol.xsd",
+      "target": "config:schema/cdisc-odm2-0/xml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-referencedata.xsd",
+      "target": "config:schema/cdisc-odm2-0/xml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-study.xsd",
+      "target": "config:schema/cdisc-odm2-0/xml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-study.xsd",
+      "target": "config:schema/cdisc-odm2-0/xlink.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:schema/cdisc-odm2-0/ODM-study.xsd",
+      "target": "config:schema/cdisc-odm2-0/ODM-xhtml.xsd",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:schema/cdisc-odm2-0/ODM-enumerations.html",
+      "target": "config:schema/cdisc-odm2-0/ODM-enumerations.xsd",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "file:config/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "file:utilities/utils.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_oid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_description",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_item_def",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_codelist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_codelist_from_valuelist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_df_from_excel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_odm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_oid",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_df_from_excel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_odm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:create_odm",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_item_def",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:create_odm",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_codelist",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:create_odm",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_codelist_from_valuelist",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:create_odm",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_oid",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:create_item_def",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_oid",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:main",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_df_from_excel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:main",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_odm",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:main",
+      "target": "function:utilities/utils.py:create_directory",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:main",
+      "target": "function:utilities/utils.py:validate_odm_xml_file",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:main",
+      "target": "function:utilities/utils.py:transform_xml_saxonche",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:bc_dss2crf/cdash_poc_odm132.py:main",
+      "target": "function:utilities/utils.py:update_zip_file",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:create_directory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:validate_odm_xml_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:transform_xml",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:transform_xml_saxonche",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:create_crf_html",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:write_html_doc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:gen_codelist_items",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:update_zip_file",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:create_directory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:validate_odm_xml_file",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:transform_xml_saxonche",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:utilities/utils.py",
+      "target": "function:utilities/utils.py:update_zip_file",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:utilities/utils.py:create_crf_html",
+      "target": "function:utilities/utils.py:gen_codelist_items",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:stylesheet/odm_1-3-2_transform.xsl",
+      "target": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:stylesheet/odm_2-0_transform.xsl",
+      "target": "function:utilities/utils.py:transform_xml_saxonche",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.flake8",
+      "target": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.flake8",
+      "target": "file:utilities/utils.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:doc/usdm/README.md",
+      "target": "config:doc/usdm/pilot_LLZT_protocol.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:doc/usdm/README.md",
+      "target": "file:doc/usdm/pilot_LLZT_protocol.xlsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:doc/usdm/README.md",
+      "target": "file:doc/usdm/pilot_LLZT_protocol_bc.xlsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:doc/usdm/pilot_LLZT_protocol.xlsx",
+      "target": "config:doc/usdm/pilot_LLZT_protocol.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:doc/usdm/pilot_LLZT_protocol.xlsx",
+      "target": "file:doc/usdm/pilot_LLZT_protocol_bc.xlsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "table:metadata/cdisc_crf_specializations_draft.csv:crf_specializations",
+      "target": "file:metadata/cdisc_crf_specializations_draft.xlsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:metadata/cdisc_crf_specializations_draft.xlsx",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_df_from_excel",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:metadata/cdisc_crf_specializations_forms.xlsx",
+      "target": "function:bc_dss2crf/cdash_poc_odm132.py:create_df_from_excel",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:doc/360i-summer-pulse-EDT, CRF, aCRF.pptx",
+      "target": "file:bc_dss2crf/cdash_poc_odm132.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.4
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:pipeline",
+      "name": "CRF Generation Pipeline",
+      "description": "Click-based CLI entry-point scripts that drive the end-to-end CDASH eCRF generation flow (merge Excel metadata, build the odmlib object tree, validate, transform to HTML, and package into a zip) for both ODM v1.3.2 and v2.0.",
+      "nodeIds": [
+        "file:bc_dss2crf/cdash_poc_odm20.py",
+        "file:bc_dss2crf/cdash_poc_odm132.py"
+      ]
+    },
+    {
+      "id": "layer:utility",
+      "name": "Shared Utilities",
+      "description": "Common helper module used by both pipeline scripts for directory setup, ODM XML schema validation, XSLT transformation, and zip packaging.",
+      "nodeIds": [
+        "file:utilities/utils.py"
+      ]
+    },
+    {
+      "id": "layer:config",
+      "name": "Configuration & Project Settings",
+      "description": "Application settings loader plus its active/template config.ini files and repo-level tooling configuration (flake8 linting, understand-anything scan exclusions) that together control paths, schema locations, and build/lint behavior.",
+      "nodeIds": [
+        "file:config/__init__.py",
+        "file:config/config.py",
+        "config:config/config.ini",
+        "config:config/config-absolute-paths.ini",
+        "config:config/config-relative-paths.ini",
+        "config:.flake8",
+        "config:.ua/.understandignore"
+      ]
+    },
+    {
+      "id": "layer:data",
+      "name": "CRF Metadata Source Data",
+      "description": "Input CDASH CRF Specializations and Forms Excel/CSV metadata that create_df_from_excel() reads and merges on crf_group_id to drive the ODM generation pipeline.",
+      "nodeIds": [
+        "table:metadata/cdisc_crf_specializations_draft.csv:crf_specializations",
+        "file:metadata/cdisc_crf_specializations_draft.xlsx",
+        "file:metadata/cdisc_crf_specializations_forms.xlsx"
+      ]
+    },
+    {
+      "id": "layer:schema",
+      "name": "ODM Validation Schemas",
+      "description": "Vendored CDISC ODM v1.3.2 and v2.0 XSD schema modules (plus their W3C dependencies and the enumerations reference doc) used by utilities.validate_odm_xml_file to validate generated ODM XML output.",
+      "nodeIds": [
+        "config:schema/cdisc-odm1-3-2/ODM1-3-2.xsd",
+        "config:schema/cdisc-odm1-3-2/ODM1-3-2-foundation.xsd",
+        "config:schema/cdisc-odm1-3-2/xlink.xsd",
+        "config:schema/cdisc-odm1-3-2/xml.xsd",
+        "config:schema/cdisc-odm1-3-2/xmldsig-core-schema.xsd",
+        "config:schema/cdisc-odm2-0/ODM.xsd",
+        "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+        "config:schema/cdisc-odm2-0/ODM-admindata.xsd",
+        "config:schema/cdisc-odm2-0/ODM-clinicaldata.xsd",
+        "file:schema/cdisc-odm2-0/ODM-enumerations.html",
+        "config:schema/cdisc-odm2-0/ODM-enumerations.xsd",
+        "config:schema/cdisc-odm2-0/ODM-protocol.xsd",
+        "config:schema/cdisc-odm2-0/ODM-referencedata.xsd",
+        "config:schema/cdisc-odm2-0/ODM-study.xsd",
+        "config:schema/cdisc-odm2-0/ODM-types.xsd",
+        "config:schema/cdisc-odm2-0/ODM-xhtml.xsd",
+        "config:schema/cdisc-odm2-0/xlink.xsd",
+        "config:schema/cdisc-odm2-0/xml.xsd"
+      ]
+    },
+    {
+      "id": "layer:transform",
+      "name": "HTML Rendering Stylesheets",
+      "description": "XSLT 2.0 stylesheets that transform generated ODM v1.3.2/v2.0 XML into the HTML CRF and annotated-CRF renditions.",
+      "nodeIds": [
+        "config:stylesheet/odm_1-3-2_transform.xsl",
+        "config:stylesheet/odm_2-0_transform.xsl"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Documentation & Reference Materials",
+      "description": "Project-level documentation (README, CLAUDE.md, requirements.txt), the 360i program status deck, and the USDM pilot README plus its reference protocol Excel/JSON/BC-lookup files.",
+      "nodeIds": [
+        "document:CLAUDE.md",
+        "document:README.md",
+        "document:requirements.txt",
+        "service:doc/360i-summer-pulse-EDT, CRF, aCRF.pptx",
+        "document:doc/usdm/README.md",
+        "config:doc/usdm/pilot_LLZT_protocol.json",
+        "file:doc/usdm/pilot_LLZT_protocol.xlsx",
+        "file:doc/usdm/pilot_LLZT_protocol_bc.xlsx"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "Start with the README to understand what this repository is for: a sandbox of example programs supporting the CDISC 360i program's pipeline for generating CDASH eCRF metadata. It maps out the folder layout \u2014 bc_dss2crf (scripts), config, crf (output), metadata (inputs), schema (validation), stylesheet (rendering), and utilities (shared helpers) \u2014 giving you the vocabulary for every step that follows.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "The ODM v2.0 Generation Pipeline",
+      "description": "This is the project's primary runnable entry point, invoked as `python ./bc_dss2crf/cdash_poc_odm20.py -f VS1 -p vital_signs`. It merges CRF Specialization and Forms Excel metadata into an in-memory odmlib object tree, writes XML/JSON, validates against the ODM v2.0 XSD, transforms the XML to HTML CRF/annotated-CRF renditions, and packages everything into a per-form zip. Everything else in this tour exists to support one step of this pipeline.",
+      "nodeIds": [
+        "file:bc_dss2crf/cdash_poc_odm20.py"
+      ],
+      "languageLesson": "The script is built with Click, a Python decorator-based CLI framework: `@click.command()` and `@click.option()` decorators turn a plain function into a command-line interface, wiring flags like `-f`/`--form` directly to function parameters."
+    },
+    {
+      "order": 3,
+      "title": "Configuration Loading",
+      "description": "Before the pipeline can read metadata or write output, it needs to know where files live. config/config.py's AppSettings class loads config/config.ini via Python's configparser and exposes the CRF output path, metadata Excel locations, and ODM schema/stylesheet paths as flat attributes \u2014 hard-exiting the process if config.ini is missing. config/__init__.py re-exports AppSettings so both pipeline scripts can simply `import config` and call `config.AppSettings()`.",
+      "nodeIds": [
+        "file:config/config.py",
+        "file:config/__init__.py"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Shared Utilities",
+      "description": "Both ODM pipeline scripts delegate their heavy lifting to utilities/utils.py: directory creation, ODM XML schema validation (via xmlschema), XSLT transformation (via Saxon-HE, the engine actually used at runtime), and in-place zip packaging of the final XML+JSON+HTML bundle. This module is the highest fan-in code file in the project \u2014 understanding it here means you won't need to re-derive it when reading either pipeline script.",
+      "nodeIds": [
+        "file:utilities/utils.py"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "The ODM v1.3.2 Sibling Pipeline",
+      "description": "cdash_poc_odm132.py mirrors the ODM v2.0 script from Step 2 almost exactly, but targets the older ODM v1.3.2 format instead: same Excel-merge and odmlib-object-tree approach, same validate-transform-package flow, just against a different schema and XML structure. Comparing the two side by side shows the project's core design decision \u2014 supporting two ODM versions by duplicating the pipeline shape rather than abstracting a shared version-agnostic core.",
+      "nodeIds": [
+        "file:bc_dss2crf/cdash_poc_odm132.py"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "CRF Metadata Source Data",
+      "description": "These are the actual inputs the pipeline transforms. cdisc_crf_specializations_draft.xlsx carries item- and codelist-level CDASH metadata, while cdisc_crf_specializations_forms.xlsx carries form/section-level layout metadata \u2014 the two are inner-merged on crf_group_id inside create_df_from_excel() (in both scripts from Steps 2 and 5). The CSV file is a flat-file equivalent of the same specialization data.",
+      "nodeIds": [
+        "file:metadata/cdisc_crf_specializations_draft.xlsx",
+        "file:metadata/cdisc_crf_specializations_forms.xlsx",
+        "table:metadata/cdisc_crf_specializations_draft.csv:crf_specializations"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Configuration Files",
+      "description": "config.ini is the active settings file that config/config.py (Step 3) loads at import time \u2014 but it's deliberately excluded from a clean checkout. New contributors instead copy one of these two templates: config-relative-paths.ini (paths relative to the repo root) or config-absolute-paths.ini (a placeholder absolute path to fill in), then rename the copy to config.ini. This is a required one-time setup step called out explicitly in the project's CLAUDE.md.",
+      "nodeIds": [
+        "config:config/config.ini",
+        "config:config/config-relative-paths.ini",
+        "config:config/config-absolute-paths.ini"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "ODM v2.0 Validation Schema",
+      "description": "After the pipeline in Step 2 writes its XML, utilities.validate_odm_xml_file (Step 4) checks it against these vendored CDISC XSD files. ODM.xsd is the root entry point; it includes ODM-foundation.xsd, which in turn aggregates ODM-study.xsd \u2014 the largest and most central module, defining the ItemGroupDef/ItemDef/CodeList structures that make up the generated CRF metadata. This schema stack is the formal contract the generated XML must satisfy.",
+      "nodeIds": [
+        "config:schema/cdisc-odm2-0/ODM.xsd",
+        "config:schema/cdisc-odm2-0/ODM-foundation.xsd",
+        "config:schema/cdisc-odm2-0/ODM-study.xsd"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "ODM v1.3.2 Validation Schema",
+      "description": "The v1.3.2 pipeline from Step 5 validates against this older, differently structured schema pair: ODM1-3-2.xsd is the root, importing W3C xml/xmldsig namespaces and including ODM1-3-2-foundation.xsd, which defines around 120 element and type declarations for the v1.3.2 format. Placing this next to Step 8 highlights how much the ODM schema evolved between versions \u2014 v2.0 splits concerns into many smaller included modules, while v1.3.2 concentrates most definitions in one foundation file.",
+      "nodeIds": [
+        "config:schema/cdisc-odm1-3-2/ODM1-3-2.xsd",
+        "config:schema/cdisc-odm1-3-2/ODM1-3-2-foundation.xsd"
+      ],
+      "languageLesson": "XSD schemas compose via `xs:import` (cross-namespace) and `xs:include` (same-namespace) \u2014 the ODM schemas use `import` to pull in W3C xml/xlink/xmldsig namespaces and `include` to assemble their own multi-file structure into one logical schema."
+    },
+    {
+      "order": 10,
+      "title": "HTML Rendering via XSLT",
+      "description": "Once validated, the generated ODM XML is transformed into human-readable HTML by these XSLT 2.0 stylesheets, run through the Saxon-HE engine inside utilities.transform_xml_saxonche (Step 4). odm_2-0_transform.xsl walks ItemGroupDef elements of Type='Form' for the v2.0 output; odm_1-3-2_transform.xsl does the equivalent for v1.3.2's FormDef/ItemGroupDef/ItemDef structure. Both support a parameter toggling whether SDTM annotations are shown, producing either a plain CRF or an annotated CRF from the same source XML.",
+      "nodeIds": [
+        "config:stylesheet/odm_2-0_transform.xsl",
+        "config:stylesheet/odm_1-3-2_transform.xsl"
+      ],
+      "languageLesson": "XSLT 2.0 stylesheets use `<xsl:template match=\"...\">` rules to declaratively map XML elements to HTML output, and `<xsl:param>` to expose toggles (like showing/hiding annotations) that the calling Python code sets at transform time."
+    },
+    {
+      "order": 11,
+      "title": "Developer Guidance & Dependencies",
+      "description": "CLAUDE.md is the project's own architecture reference for AI coding assistants \u2014 it documents the same pipeline shape you've just walked through (create_df_from_excel -> create_odm -> validate/transform/zip) and calls out the OID-generation function as the single source of truth for the ID scheme. requirements.txt pins the exact dependencies that make it all work: click for the CLI, pandas/openpyxl for Excel handling, xmlschema for validation, saxonche for XSLT, and odmlib for the ODM object model itself.",
+      "nodeIds": [
+        "document:CLAUDE.md",
+        "document:requirements.txt"
+      ]
+    },
+    {
+      "order": 12,
+      "title": "Related Program Materials",
+      "description": "Beyond the CRF generation pipeline, this repo also hosts adjacent 360i program artifacts. doc/usdm holds a USDM pilot: its README explains that pilot_LLZT_protocol.json was generated externally from pilot_LLZT_protocol.xlsx, while pilot_LLZT_protocol_bc.xlsx is a snapshot of Biomedical Concept C-code lookups \u2014 reference data for a different part of the 360i pipeline than the CRF generation you've toured. The pptx deck rounds things out with the program's own summer-progress summary of this EDT/CRF/aCRF work.",
+      "nodeIds": [
+        "document:doc/usdm/README.md",
+        "config:doc/usdm/pilot_LLZT_protocol.json",
+        "file:doc/usdm/pilot_LLZT_protocol.xlsx",
+        "file:doc/usdm/pilot_LLZT_protocol_bc.xlsx",
+        "service:doc/360i-summer-pulse-EDT, CRF, aCRF.pptx"
+      ]
+    }
+  ]
+}

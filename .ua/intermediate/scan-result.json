@@ -1,0 +1,320 @@
+{
+  "name": "cdisc360i-pocs",
+  "description": "Sandbox proof-of-concept Python scripts for the CDISC 360i program that generate CDASH eCRF metadata (ODM XML v1.3.2/v2.0, JSON, and HTML CRF/annotated CRF renditions) from Excel-based CRF Specialization and Forms metadata.",
+  "languages": [
+    "config",
+    "csv",
+    "html",
+    "json",
+    "markdown",
+    "pptx",
+    "python",
+    "txt",
+    "unknown",
+    "xlsx",
+    "xml"
+  ],
+  "frameworks": [],
+  "files": [
+    {
+      "path": ".flake8",
+      "language": "unknown",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".ua/.understandignore",
+      "language": "unknown",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    },
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "sizeLines": 61,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 132,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "bc_dss2crf/cdash_poc_odm132.py",
+      "language": "python",
+      "sizeLines": 778,
+      "fileCategory": "code"
+    },
+    {
+      "path": "bc_dss2crf/cdash_poc_odm20.py",
+      "language": "python",
+      "sizeLines": 818,
+      "fileCategory": "code"
+    },
+    {
+      "path": "config/__init__.py",
+      "language": "python",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "config/config-absolute-paths.ini",
+      "language": "config",
+      "sizeLines": 18,
+      "fileCategory": "config"
+    },
+    {
+      "path": "config/config-relative-paths.ini",
+      "language": "config",
+      "sizeLines": 18,
+      "fileCategory": "config"
+    },
+    {
+      "path": "config/config.ini",
+      "language": "config",
+      "sizeLines": 18,
+      "fileCategory": "config"
+    },
+    {
+      "path": "config/config.py",
+      "language": "python",
+      "sizeLines": 82,
+      "fileCategory": "code"
+    },
+    {
+      "path": "doc/360i-summer-pulse-EDT, CRF, aCRF.pptx",
+      "language": "pptx",
+      "sizeLines": 7973,
+      "fileCategory": "code"
+    },
+    {
+      "path": "doc/usdm/README.md",
+      "language": "markdown",
+      "sizeLines": 7,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "doc/usdm/pilot_LLZT_protocol.json",
+      "language": "json",
+      "sizeLines": 64325,
+      "fileCategory": "config"
+    },
+    {
+      "path": "doc/usdm/pilot_LLZT_protocol.xlsx",
+      "language": "xlsx",
+      "sizeLines": 806,
+      "fileCategory": "code"
+    },
+    {
+      "path": "doc/usdm/pilot_LLZT_protocol_bc.xlsx",
+      "language": "xlsx",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "metadata/cdisc_crf_specializations_draft.csv",
+      "language": "csv",
+      "sizeLines": 2074,
+      "fileCategory": "data"
+    },
+    {
+      "path": "metadata/cdisc_crf_specializations_draft.xlsx",
+      "language": "xlsx",
+      "sizeLines": 2306,
+      "fileCategory": "code"
+    },
+    {
+      "path": "metadata/cdisc_crf_specializations_forms.xlsx",
+      "language": "xlsx",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "requirements.txt",
+      "language": "txt",
+      "sizeLines": 11,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "schema/cdisc-odm1-3-2/ODM1-3-2-foundation.xsd",
+      "language": "xml",
+      "sizeLines": 2649,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm1-3-2/ODM1-3-2.xsd",
+      "language": "xml",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm1-3-2/xlink.xsd",
+      "language": "xml",
+      "sizeLines": 44,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm1-3-2/xml.xsd",
+      "language": "xml",
+      "sizeLines": 121,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm1-3-2/xmldsig-core-schema.xsd",
+      "language": "xml",
+      "sizeLines": 291,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-admindata.xsd",
+      "language": "xml",
+      "sizeLines": 316,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-clinicaldata.xsd",
+      "language": "xml",
+      "sizeLines": 260,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-enumerations.html",
+      "language": "html",
+      "sizeLines": 618,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-enumerations.xsd",
+      "language": "xml",
+      "sizeLines": 991,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "language": "xml",
+      "sizeLines": 704,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-protocol.xsd",
+      "language": "xml",
+      "sizeLines": 589,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-referencedata.xsd",
+      "language": "xml",
+      "sizeLines": 42,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-study.xsd",
+      "language": "xml",
+      "sizeLines": 1110,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-types.xsd",
+      "language": "xml",
+      "sizeLines": 266,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM-xhtml.xsd",
+      "language": "xml",
+      "sizeLines": 2128,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/ODM.xsd",
+      "language": "xml",
+      "sizeLines": 12,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/xlink.xsd",
+      "language": "xml",
+      "sizeLines": 44,
+      "fileCategory": "config"
+    },
+    {
+      "path": "schema/cdisc-odm2-0/xml.xsd",
+      "language": "xml",
+      "sizeLines": 121,
+      "fileCategory": "config"
+    },
+    {
+      "path": "stylesheet/odm_1-3-2_transform.xsl",
+      "language": "xml",
+      "sizeLines": 301,
+      "fileCategory": "config"
+    },
+    {
+      "path": "stylesheet/odm_2-0_transform.xsl",
+      "language": "xml",
+      "sizeLines": 286,
+      "fileCategory": "config"
+    },
+    {
+      "path": "utilities/utils.py",
+      "language": "python",
+      "sizeLines": 207,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 41,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "moderate",
+  "importMap": {
+    ".flake8": [],
+    ".ua/.understandignore": [],
+    "CLAUDE.md": [],
+    "README.md": [],
+    "bc_dss2crf/cdash_poc_odm132.py": [
+      "config/config.py",
+      "utilities/utils.py"
+    ],
+    "bc_dss2crf/cdash_poc_odm20.py": [
+      "config/config.py",
+      "utilities/utils.py"
+    ],
+    "config/__init__.py": [
+      "config/config.py"
+    ],
+    "config/config-absolute-paths.ini": [],
+    "config/config-relative-paths.ini": [],
+    "config/config.ini": [],
+    "config/config.py": [],
+    "doc/360i-summer-pulse-EDT, CRF, aCRF.pptx": [],
+    "doc/usdm/README.md": [],
+    "doc/usdm/pilot_LLZT_protocol.json": [],
+    "doc/usdm/pilot_LLZT_protocol.xlsx": [],
+    "doc/usdm/pilot_LLZT_protocol_bc.xlsx": [],
+    "metadata/cdisc_crf_specializations_draft.csv": [],
+    "metadata/cdisc_crf_specializations_draft.xlsx": [],
+    "metadata/cdisc_crf_specializations_forms.xlsx": [],
+    "requirements.txt": [],
+    "schema/cdisc-odm1-3-2/ODM1-3-2-foundation.xsd": [],
+    "schema/cdisc-odm1-3-2/ODM1-3-2.xsd": [],
+    "schema/cdisc-odm1-3-2/xlink.xsd": [],
+    "schema/cdisc-odm1-3-2/xml.xsd": [],
+    "schema/cdisc-odm1-3-2/xmldsig-core-schema.xsd": [],
+    "schema/cdisc-odm2-0/ODM-admindata.xsd": [],
+    "schema/cdisc-odm2-0/ODM-clinicaldata.xsd": [],
+    "schema/cdisc-odm2-0/ODM-enumerations.html": [],
+    "schema/cdisc-odm2-0/ODM-enumerations.xsd": [],
+    "schema/cdisc-odm2-0/ODM-foundation.xsd": [],
+    "schema/cdisc-odm2-0/ODM-protocol.xsd": [],
+    "schema/cdisc-odm2-0/ODM-referencedata.xsd": [],
+    "schema/cdisc-odm2-0/ODM-study.xsd": [],
+    "schema/cdisc-odm2-0/ODM-types.xsd": [],
+    "schema/cdisc-odm2-0/ODM-xhtml.xsd": [],
+    "schema/cdisc-odm2-0/ODM.xsd": [],
+    "schema/cdisc-odm2-0/xlink.xsd": [],
+    "schema/cdisc-odm2-0/xml.xsd": [],
+    "stylesheet/odm_1-3-2_transform.xsl": [],
+    "stylesheet/odm_2-0_transform.xsl": [],
+    "utilities/utils.py": []
+  }
+}

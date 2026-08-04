@@ -1,0 +1,1124 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "9f6de449cbff0c3f16fb10a93e4e79c7cd6ad43e",
+  "generatedAt": "2026-08-04T16:49:38.068Z",
+  "files": {
+    ".flake8": {
+      "filePath": ".flake8",
+      "contentHash": "eb1af83d268389b4f10eecca0bd23ce75b55c8fefb50c17d62765bcb5425cb87",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/.understandignore": {
+      "filePath": ".ua/.understandignore",
+      "contentHash": "8ac9f3efece8b04fae8397962e964a57161aafb3fbaa4229c36930a47c5f8676",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 73,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "8a0dd4a78c552d756520608348f4658b13df4cbbd0df7035c37d50412e5ee887",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "648157b31ed9768f86d5f9f9bc109f2ec81f68dc261c7a29f4fbe2d83afe4d95",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 133,
+      "hasStructuralAnalysis": true
+    },
+    "bc_dss2crf/cdash_poc_odm132.py": {
+      "filePath": "bc_dss2crf/cdash_poc_odm132.py",
+      "contentHash": "bb16a3a0966a1685312c49263a5b2f3a81bda25364bebe7262f6407fe9d3656a",
+      "functions": [
+        {
+          "name": "create_oid",
+          "params": [
+            "type",
+            "row",
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "create_description",
+          "params": [
+            "text",
+            "lang",
+            "type"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "create_alias",
+          "params": [
+            "context",
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "create_measurement_unit",
+          "params": [
+            "mu"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "create_item_group_ref",
+          "params": [
+            "row",
+            "type"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "create_item_group_def",
+          "params": [
+            "row",
+            "type",
+            "itemrefs"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "create_item_ref",
+          "params": [
+            "row",
+            "counter"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "create_item_def",
+          "params": [
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "create_question",
+          "params": [
+            "text",
+            "lang",
+            "type"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "create_decode",
+          "params": [
+            "text",
+            "lang",
+            "type"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "create_codelist",
+          "params": [
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "create_codelist_from_valuelist",
+          "params": [
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "create_df_from_excel",
+          "params": [
+            "crf_metadata",
+            "crf_metadata_sheet",
+            "forms_metadata",
+            "forms_metadata_sheet",
+            "crf_form_id"
+          ],
+          "exported": true,
+          "lineCount": 139
+        },
+        {
+          "name": "create_odm",
+          "params": [
+            "df",
+            "df_forms",
+            "crf_form_id",
+            "form_name",
+            "form_annotation"
+          ],
+          "exported": true,
+          "lineCount": 172
+        },
+        {
+          "name": "main",
+          "params": [
+            "update_crf_metadata",
+            "crf_metadata_path",
+            "crf_metadata_sheet",
+            "form_metadata_path",
+            "form_metadata_sheet",
+            "crf_form_id",
+            "file_name_prefix"
+          ],
+          "exported": true,
+          "lineCount": 97
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "io",
+          "specifiers": [
+            "io"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "click",
+          "specifiers": [
+            "click"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "requests",
+          "specifiers": [
+            "requests"
+          ]
+        },
+        {
+          "source": "odmlib.odm_1_3_2.model",
+          "specifiers": [
+            "ODM"
+          ]
+        },
+        {
+          "source": "odmlib",
+          "specifiers": [
+            "LO"
+          ]
+        },
+        {
+          "source": "odmlib",
+          "specifiers": [
+            "OL"
+          ]
+        },
+        {
+          "source": "config.config",
+          "specifiers": [
+            "CFG"
+          ]
+        },
+        {
+          "source": "utilities.utils",
+          "specifiers": [
+            "create_directory",
+            "transform_xml_saxonche",
+            "validate_odm_xml_file",
+            "update_zip_file"
+          ]
+        }
+      ],
+      "exports": [
+        "create_oid",
+        "create_description",
+        "create_alias",
+        "create_measurement_unit",
+        "create_item_group_ref",
+        "create_item_group_def",
+        "create_item_ref",
+        "create_item_def",
+        "create_question",
+        "create_decode",
+        "create_codelist",
+        "create_codelist_from_valuelist",
+        "create_df_from_excel",
+        "create_odm",
+        "main"
+      ],
+      "totalLines": 779,
+      "hasStructuralAnalysis": true
+    },
+    "bc_dss2crf/cdash_poc_odm20.py": {
+      "filePath": "bc_dss2crf/cdash_poc_odm20.py",
+      "contentHash": "149a229e3f65609c483e1a41e35d7d4d77d45d06294d8b08d85e59ee89292330",
+      "functions": [
+        {
+          "name": "create_oid",
+          "params": [
+            "type",
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "create_description",
+          "params": [
+            "text",
+            "lang",
+            "type"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "add_coding",
+          "params": [
+            "codings",
+            "system",
+            "**kwargs"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "create_alias",
+          "params": [
+            "context",
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "create_item_group_ref",
+          "params": [
+            "row",
+            "type"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "create_item_group_def",
+          "params": [
+            "row",
+            "type",
+            "itemrefs"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "create_item_ref",
+          "params": [
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "create_item_def",
+          "params": [
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "create_question",
+          "params": [
+            "text",
+            "lang",
+            "type"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "create_prompt",
+          "params": [
+            "text",
+            "lang",
+            "type"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "create_decode",
+          "params": [
+            "text",
+            "lang",
+            "type"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "create_codelist",
+          "params": [
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "create_codelist_from_valuelist",
+          "params": [
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 69
+        },
+        {
+          "name": "create_df_from_excel",
+          "params": [
+            "crf_metadata",
+            "crf_metadata_sheet",
+            "forms_metadata",
+            "forms_metadata_sheet",
+            "crf_form_id"
+          ],
+          "exported": true,
+          "lineCount": 129
+        },
+        {
+          "name": "create_odm",
+          "params": [
+            "df",
+            "df_forms",
+            "crf_form_id",
+            "form_name",
+            "form_annotation"
+          ],
+          "exported": true,
+          "lineCount": 160
+        },
+        {
+          "name": "update_crf_metadata",
+          "params": [
+            "update_crf_metadata"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "main",
+          "params": [
+            "update_crf_metadata",
+            "crf_metadata_path",
+            "crf_metadata_sheet",
+            "form_metadata_path",
+            "form_metadata_sheet",
+            "crf_form_id",
+            "file_name_prefix"
+          ],
+          "exported": true,
+          "lineCount": 95
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "io",
+          "specifiers": [
+            "io"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "click",
+          "specifiers": [
+            "click"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "requests",
+          "specifiers": [
+            "requests"
+          ]
+        },
+        {
+          "source": "odmlib.odm_2_0.model",
+          "specifiers": [
+            "ODM"
+          ]
+        },
+        {
+          "source": "config.config",
+          "specifiers": [
+            "CFG"
+          ]
+        },
+        {
+          "source": "odmlib",
+          "specifiers": [
+            "LO"
+          ]
+        },
+        {
+          "source": "odmlib",
+          "specifiers": [
+            "OL"
+          ]
+        },
+        {
+          "source": "utilities.utils",
+          "specifiers": [
+            "create_directory",
+            "transform_xml_saxonche",
+            "validate_odm_xml_file",
+            "update_zip_file"
+          ]
+        }
+      ],
+      "exports": [
+        "create_oid",
+        "create_description",
+        "add_coding",
+        "create_alias",
+        "create_item_group_ref",
+        "create_item_group_def",
+        "create_item_ref",
+        "create_item_def",
+        "create_question",
+        "create_prompt",
+        "create_decode",
+        "create_codelist",
+        "create_codelist_from_valuelist",
+        "create_df_from_excel",
+        "create_odm",
+        "update_crf_metadata",
+        "main"
+      ],
+      "totalLines": 819,
+      "hasStructuralAnalysis": true
+    },
+    "config/__init__.py": {
+      "filePath": "config/__init__.py",
+      "contentHash": "d47953e65a87e2f2d50028c526250b887e4176201307e9984d5e76b168eb628c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": ".config",
+          "specifiers": [
+            "AppSettings"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "config/config-absolute-paths.ini": {
+      "filePath": "config/config-absolute-paths.ini",
+      "contentHash": "ae30d08078b353720c86cc515bb9a00e4fd58892dc92a94a75fe5a3c0f99fd1d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "config/config-relative-paths.ini": {
+      "filePath": "config/config-relative-paths.ini",
+      "contentHash": "750c344dd3fc97bd0ae18fd032a90497f2e8fb38093011dbe5b1012e735ceeff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "config/config.ini": {
+      "filePath": "config/config.ini",
+      "contentHash": "1d73e2237d391d93a1c36dba26997667d33fdd43c8630c8cea3ef57de2cd9f2c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "config/config.py": {
+      "filePath": "config/config.py",
+      "contentHash": "2d12b2d3539f11705fd133350149eba4eda7e4e3c6aa887e8238acff92781ead",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AppSettings",
+          "methods": [
+            "__init__",
+            "_load_section_options",
+            "_get_config_file"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 74
+        }
+      ],
+      "imports": [
+        {
+          "source": "configparser",
+          "specifiers": [
+            "configparser"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        }
+      ],
+      "exports": [
+        "AppSettings"
+      ],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "doc/360i-summer-pulse-EDT, CRF, aCRF.pptx": {
+      "filePath": "doc/360i-summer-pulse-EDT, CRF, aCRF.pptx",
+      "contentHash": "3751a41643e7e15d1da78f1c9288d258f61b676efff5b78a2700e5549ce8e337",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7974,
+      "hasStructuralAnalysis": false
+    },
+    "doc/usdm/README.md": {
+      "filePath": "doc/usdm/README.md",
+      "contentHash": "2d70dac43bbe078b6f164eda2f0e6705b6db0206323f7fb558f1f3469bbb7aed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "doc/usdm/pilot_LLZT_protocol.json": {
+      "filePath": "doc/usdm/pilot_LLZT_protocol.json",
+      "contentHash": "cb81f8ef1de34bd25aaf5f32f856f18a3605c494764aec833226192a71cedd8f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 64326,
+      "hasStructuralAnalysis": true
+    },
+    "doc/usdm/pilot_LLZT_protocol.xlsx": {
+      "filePath": "doc/usdm/pilot_LLZT_protocol.xlsx",
+      "contentHash": "156c430fdb72d31c6358054c2dc6874bf388eac58dcf47159644afc3273468e6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 807,
+      "hasStructuralAnalysis": false
+    },
+    "doc/usdm/pilot_LLZT_protocol_bc.xlsx": {
+      "filePath": "doc/usdm/pilot_LLZT_protocol_bc.xlsx",
+      "contentHash": "4b28374a8d3b98ed9a910b26b716ebb8583a5f50e66d617f776ddae456ea0eea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "metadata/cdisc_crf_specializations_draft.csv": {
+      "filePath": "metadata/cdisc_crf_specializations_draft.csv",
+      "contentHash": "fa52d6e0fd52fa65db7cb8bd0be9f952597ae743d069837c3525ab41c8ab983f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2075,
+      "hasStructuralAnalysis": false
+    },
+    "metadata/cdisc_crf_specializations_draft.xlsx": {
+      "filePath": "metadata/cdisc_crf_specializations_draft.xlsx",
+      "contentHash": "faab547574f905f940ef41a916fe693f1704eb178f3b816807d2158e1e94e0b8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2307,
+      "hasStructuralAnalysis": false
+    },
+    "metadata/cdisc_crf_specializations_forms.xlsx": {
+      "filePath": "metadata/cdisc_crf_specializations_forms.xlsx",
+      "contentHash": "c1bfebe1efb6c692606e59ed0a51ab86188178e34454c41c87b95182c7bcf364",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 43,
+      "hasStructuralAnalysis": false
+    },
+    "requirements.txt": {
+      "filePath": "requirements.txt",
+      "contentHash": "a285dd8f1ec3501ebe768068a90d470ac6a7277dd6af1a2ca58ed4e09705d40e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm1-3-2/ODM1-3-2-foundation.xsd": {
+      "filePath": "schema/cdisc-odm1-3-2/ODM1-3-2-foundation.xsd",
+      "contentHash": "3f94ee334d63757430054d160990e3ad4588400a35c5b06f8dba6302b317764c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2650,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm1-3-2/ODM1-3-2.xsd": {
+      "filePath": "schema/cdisc-odm1-3-2/ODM1-3-2.xsd",
+      "contentHash": "ebc22b9eceb41db5e2af500182e3a5dfa20c8ec4aea711ddf22c978a62643fc5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm1-3-2/xlink.xsd": {
+      "filePath": "schema/cdisc-odm1-3-2/xlink.xsd",
+      "contentHash": "e4b134b25c547bc74808bbcc0818febd2f4a58b759556443999365ec4d53d594",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm1-3-2/xml.xsd": {
+      "filePath": "schema/cdisc-odm1-3-2/xml.xsd",
+      "contentHash": "258ac9c0f078fc9692735140f2d21541e8bf16941bed42833c1a5f965b52c6dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 122,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm1-3-2/xmldsig-core-schema.xsd": {
+      "filePath": "schema/cdisc-odm1-3-2/xmldsig-core-schema.xsd",
+      "contentHash": "111a972ccb9916cb95df9af4b6c1775307292463639de69d6fe63516bb2d850e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 292,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-admindata.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM-admindata.xsd",
+      "contentHash": "57f8032570b3d82a327d17710135ca86dedbdfa5a60451944e2afb8265aea295",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 317,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-clinicaldata.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM-clinicaldata.xsd",
+      "contentHash": "8927c242f1475ce0b86e85d5c3189d609150edcd1e1ee001edccf17244e99c02",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 261,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-enumerations.html": {
+      "filePath": "schema/cdisc-odm2-0/ODM-enumerations.html",
+      "contentHash": "db0578fb0013c749840a967263e8db2a2ca4f28f7390be4587a9aa3549e38528",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 619,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-enumerations.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM-enumerations.xsd",
+      "contentHash": "fc7b7f2d27e65b9445a815ac47ac37e028ba3f399e25df41118ca1a7f76294d3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 992,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-foundation.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM-foundation.xsd",
+      "contentHash": "75798cc513d7641499356e2b9321ba6aca165dabe9a24751c164e421d782ba34",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 705,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-protocol.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM-protocol.xsd",
+      "contentHash": "a6fac9453aecbbf14632c651ca9bd767b8ba604c8a6fc18fa6305826b61e174a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 590,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-referencedata.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM-referencedata.xsd",
+      "contentHash": "3a7b1f83ac9186845cd2c0806632da2a4ca9a9e0ecc8719bfda781b5addd3eab",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 43,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-study.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM-study.xsd",
+      "contentHash": "8c97f57fd998cee9230a0f35722403a251d5431f8751eff69c99795ff08b74fc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1111,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-types.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM-types.xsd",
+      "contentHash": "f7825b02b98d3b305cb40446ba18a58cc17ad255b25b2960c9c07be9fd1e670c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 267,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM-xhtml.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM-xhtml.xsd",
+      "contentHash": "024561febff4aca04af94d02295d9aa31fbe3efad28d6f60ea203bdded209a45",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2129,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/ODM.xsd": {
+      "filePath": "schema/cdisc-odm2-0/ODM.xsd",
+      "contentHash": "eb80cd6d31de1ba7776976187e16c15086e6e6dd01973c23d35a20586acb4ef8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/xlink.xsd": {
+      "filePath": "schema/cdisc-odm2-0/xlink.xsd",
+      "contentHash": "e4b134b25c547bc74808bbcc0818febd2f4a58b759556443999365ec4d53d594",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": false
+    },
+    "schema/cdisc-odm2-0/xml.xsd": {
+      "filePath": "schema/cdisc-odm2-0/xml.xsd",
+      "contentHash": "258ac9c0f078fc9692735140f2d21541e8bf16941bed42833c1a5f965b52c6dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 122,
+      "hasStructuralAnalysis": false
+    },
+    "stylesheet/odm_1-3-2_transform.xsl": {
+      "filePath": "stylesheet/odm_1-3-2_transform.xsl",
+      "contentHash": "3f789c3758dc9ebfdf45b891cb178e9648e887d07e55369dd829b5511d0cdefc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 302,
+      "hasStructuralAnalysis": false
+    },
+    "stylesheet/odm_2-0_transform.xsl": {
+      "filePath": "stylesheet/odm_2-0_transform.xsl",
+      "contentHash": "608888fb48eccc312d10afa5189c8ee27cdf1a03d0520166affea72e6d650e2b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 287,
+      "hasStructuralAnalysis": false
+    },
+    "utilities/utils.py": {
+      "filePath": "utilities/utils.py",
+      "contentHash": "b4dfd6fe00d29ddb7b234eca08af21e175e481d7d6c58eeb8b55932cca769d69",
+      "functions": [
+        {
+          "name": "create_directory",
+          "params": [
+            "directory_path"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "validate_odm_xml_file",
+          "params": [
+            "odm_file",
+            "schema_file",
+            "verbose"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "transform_xml",
+          "params": [
+            "xml_path",
+            "xsl_path",
+            "output_path"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "transform_xml_saxonche",
+          "params": [
+            "file_path",
+            "xsl_path",
+            "output_path",
+            "**kwargs"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "create_crf_html",
+          "params": [
+            "odm_file",
+            "verbose"
+          ],
+          "exported": true,
+          "lineCount": 82
+        },
+        {
+          "name": "write_html_doc",
+          "params": [
+            "doc",
+            "output_file_path",
+            "verbose"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "gen_codelist_items",
+          "params": [
+            "cl"
+          ],
+          "returnType": "list",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "update_zip_file",
+          "params": [
+            "zip_path",
+            "file_to_replace",
+            "new_file_path"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "odmlib",
+          "specifiers": [
+            "P"
+          ]
+        },
+        {
+          "source": "odmlib",
+          "specifiers": [
+            "OL",
+            "LO"
+          ]
+        },
+        {
+          "source": "xmlschema",
+          "specifiers": [
+            "XSD"
+          ]
+        },
+        {
+          "source": "lxml",
+          "specifiers": [
+            "etree"
+          ]
+        },
+        {
+          "source": "saxonche",
+          "specifiers": [
+            "PySaxonProcessor"
+          ]
+        },
+        {
+          "source": "dominate",
+          "specifiers": [
+            "document"
+          ]
+        },
+        {
+          "source": "dominate.tags",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "zipfile",
+          "specifiers": [
+            "zipfile"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        }
+      ],
+      "exports": [
+        "create_directory",
+        "validate_odm_xml_file",
+        "transform_xml",
+        "transform_xml_saxonche",
+        "create_crf_html",
+        "write_html_doc",
+        "gen_codelist_items",
+        "update_zip_file"
+      ],
+      "totalLines": 208,
+      "hasStructuralAnalysis": true
+    }
+  }
+}
